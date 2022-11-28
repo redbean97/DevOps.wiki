@@ -1,0 +1,6 @@
+# create vm (virt-install)
+
+1. file rhel-8.2-x86_64-dvd.iso, copy into /var/lib/libvirt/images/ folder
+2. Ceate vm by using virt-install
+<pre><code>virt-install --name svmc-nova1 --memory 32768 --vcpus sockets=4,cores=4,threads=1 --disk size=100 --os-variant rhel8.2 --location /var/lib/libvirt/images/rhel-8.2-x86_64-dvd.iso --graphics none --extra-args='console=ttyS0' --network bridge=br-mgmt --network network=tenant-network-1
+</code></pre>
