@@ -1,0 +1,45 @@
+1. Install
+<pre><code>docker run -d -v jenkins_home:/var/jenkins_home -p 8080:8080 -p 50000:50000 --restart=on-failure jenkins/jenkins:lts-jdk11</code></pre>
+
+
+***
+Prepare docker host
+
+1. Update /lib/systemd/system/docker.service
+<pre><code>ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock</code></pre>
+2. Reload and restart docker service.
+<pre><code>sudo systemctl daemon-reload
+sudo service docker restart</code></pre>
+3. Validate
+<pre><code>curl http://localhost:4243/version</code></pre>
+
+
+***
+
+Configure jenkins server
+
+1. Install Docker plugin -> Add cloud node Manage Jenkins –> Manage Nodes and Clouds
+<pre><code>Example:
+- Docker URI: tcp://90.0.1.90:4243
+- Image: jenkins/inbound-agent:latest-jdk11 https://hub.docker.com/r/jenkins/inbound-agent
+- Remote File System Root: /home/jenkins
+- Connect method: Attach Docker container
+- User: jenkins</code></pre>
+2. Extend jenkins/inbound-agent
+<pre><code># Docker file
+FROM jenkins/inbound-agent:latest-alpine-jdk8
+
+USER root
+RUN apk add --no-cache \
+        ca-certificates \
+        openssh \
+        git \
+        ansible \
+        make \
+        py3-dnspython \
+        sshpass
+
+USER jenkins
+
+//#Build
+docker build -t <image:tag> .</code></pre>
