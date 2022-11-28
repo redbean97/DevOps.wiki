@@ -1,0 +1,14 @@
+Resize home and root partition
+
+1. Unmount /home
+<pre><code>umount /home</code></pre>
+2. Remove the home logical volume
+<pre><code>lvremove /dev/mapper/rhel-home</code></pre>
+3. Create new logical volume for /home, format and mount it
+<pre><code>lvcreate -L 50GB -n home rhel
+mkfs.xfs /dev/rhel/home
+mount /dev/mapper/rhel-home</code></pre>
+4. Extend root
+<pre><code>lvextend -r -l +100%FREE /dev/mapper/rhel-root</code></pre>
+5. Force sync system
+<pre><code>dracut --regenerate-all --force</code></pre>
