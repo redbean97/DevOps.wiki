@@ -13,19 +13,19 @@ openstack server add fixed ip --fixed-ip-address 91.1.0.96 svmc-lucbui-train-v20
 ===========================================
 tạo network bridge:
 (brext)
-sudo nmcli con add ifname bridge1 type bridge con-name bridge1
-sudo nmcli con add type bridge-slave ifname eth1 master bridge1
-sudo nmcli con show --active | grep "bridge1\|eth1"
-sudo nmcli con modify bridge1 ipv4.addresses '90.1.0.29/24'
-sudo nmcli con modify bridge1 ipv4.gateway '90.1.0.3'
-sudo nmcli con modify bridge1 ipv4.method manual
-sudo nmcli con up bridge1
-sudo nmcli con delete eth1
+# sudo nmcli con add ifname bridge1 type bridge con-name bridge1 
+# sudo nmcli con add type bridge-slave ifname eth1 master bridge1
+# sudo nmcli con show --active | grep "bridge1\|eth1"
+# sudo nmcli con modify bridge1 ipv4.addresses '90.1.0.29/24'
+# sudo nmcli con modify bridge1 ipv4.gateway '90.1.0.3'
+# sudo nmcli con modify bridge1 ipv4.method manual
+# sudo nmcli con up bridge1
+# sudo nmcli con delete eth1
+
 ============================================
 thêm ip osc
 1. virsh attach-interface rsosc --type bridge --source brhb --target vnet2 --model virtio
 => check lại = câu lệnh virsh domiflist <tên máy ảo>
-
 
 2. ssh vào con osc
 - cd vào /etc/sysconfig/network-scripts/
