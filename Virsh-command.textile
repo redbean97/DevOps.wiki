@@ -1,4 +1,4 @@
-# create vm (virt-install)
+**create vm (virt-install)
 
 1. file rhel-8.2-x86_64-dvd.iso, copy into /var/lib/libvirt/images/ folder
 2. Ceate vm by using virt-install
