@@ -23,14 +23,13 @@
 ============================================
 thêm ip osc
 1. virsh attach-interface rsosc --type bridge --source brhb --target vnet2 --model virtio
-=> check lại = câu lệnh virsh domiflist <tên máy ảo>
-
+=> check lại = câu lệnh <pre><code>virsh domiflist <tên máy ảo></code></pre>
 2. ssh vào con osc
-- cd vào /etc/sysconfig/network-scripts/
+<pre><code>- cd vào /etc/sysconfig/network-scripts/
 - copy ifcfg-eth1 => ifcfg-eth2
 - uuidgen để generate ra 1 cái uuid
 - edit ifcfg-eth2 điền lại 1 số cái cho chuẩn
-- restart lại network = câu lệnh systemctl restart network
+- restart lại network = câu lệnh systemctl restart network</code></pre>
 ============================================
 xóa VM:
 <pre><code>virsh destroy mvm
@@ -61,3 +60,37 @@ tao network
 # openstack subnet create --network linuxbridge_net --subnet-range 192.168.90.0/24 linuxbridge_sub
 # openstack server create --image cirros-0.3.5 --flavor m1.tiny --network linuxbridge_net vm</code></pre>
 ========================================
+
+
+***
+Controller
+
+1. Disable/Enable compute service on 1 compute node
+<pre><code>[opuser@duc-train-v2078-osc1 ~]$ openstack compute service set --disable duc-train-v2078-nova1 nova-compute
+[opuser@duc-train-v2078-osc1 ~]$ nova hypervisor-list
++--------------------------------------+-----------------------+-------+----------+
+| ID                                   | Hypervisor hostname   | State | Status   |
++--------------------------------------+-----------------------+-------+----------+
+| 670bf780-73c1-48be-b872-543a92ca1cbb | duc-train-v2078-nova2 | up    | enabled  |
+| 20479220-a4be-4242-a17c-5d0235ed35a6 | duc-train-v2078-nova1 | up    | disabled |
++--------------------------------------+-----------------------+-------+----------+</code></pre>
+2. Get password of MariaDB
+<pre><code># mvm
+[opuser@mvm ~]$ sudo cat /var/softi-admin/deployments/default/passwords.yml | grep database_password | head -5 | tail -1
+[sudo] password for opuser:
+database_password: se1ZSDUSQVtf1YpgJbMWQkUQvof53nPWh8M8SoSJ
+ 
+#osc
+[opuser@duc-train-v2078-osc1 ~]$ DBPASS=se1ZSDUSQVtf1YpgJbMWQkUQvof53nPWh8M8SoSJ
+[opuser@duc-train-v2078-osc1 ~]$ mysql -u root --password=$DBPASS
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 555457
+Server version: 10.3.17-MariaDB MariaDB Server
+ 
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+ 
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+ 
+MariaDB [(none)]></code></pre>
+
+
