@@ -96,3 +96,5 @@ MariaDB [(none)]></code></pre>
 
 3. join vm khi ko virsh console 
 [opuser@osc1 ~]$ openstack console url show test-vm1
+4. lấy file json deploy
+curl http://localhost:5001/deployment/default | python -m json.tool
