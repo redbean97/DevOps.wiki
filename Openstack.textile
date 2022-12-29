@@ -94,3 +94,5 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 MariaDB [(none)]></code></pre>
 
 
+3. join vm khi ko virsh console 
+[opuser@osc1 ~]$ openstack console url show test-vm1
