@@ -8,4 +8,6 @@
 > iptables -A INPUT -i br-int -j ACCEPT
 > iptables -A INPUT -i eno4 -m state --state ESTABLISHED,RELATED -j ACCEPT
 > iptables -A OUTPUT -j ACCEPT
+4. Telnet
+ssh -L 6800:127.0.0.1:6800 luc.bui@10.251.216.245
 
